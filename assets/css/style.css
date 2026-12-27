@@ -42,7 +42,7 @@ a:hover{
   outline: 1px solid var(--fg);
   outline-offset: 4px;
 }
-.about-grid p a:not(.tag), .materials a, .work-meta a,
+.about-grid p a:not(.tag), .materials a, .work-meta a, .page-note a, .viewer-controls a,
 .work-card > a, .latest-works > a, .upcoming-event > a{
   text-decoration: underline;
   text-decoration-color: #505050;
@@ -274,11 +274,13 @@ nav{
 .latest-works > .works-title{
   margin-bottom: 2rem;
 }
-.latest-works > .works-title:has(+ .project-credit){
+.latest-works > .works-title:has(+ .page-note){
   margin-bottom: .5rem;
 }
-.project-credit{
+.page-note{
   margin: 0 0 2rem;
+  color: var(--accent);
+  text-align: center;
   font-size: .9rem;
   text-wrap: balance;
 }
@@ -353,33 +355,86 @@ nav{
   margin-top: 48px;
 }
 
-/* Figures within photos page */
-.photo-grid{
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Portraits retain the photographer’s full frame. */
+.photo-container{
+  max-width: 1280px;
 }
-figure.work-card{
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.portraits{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 32px);
+  margin: clamp(2rem, 5vh, 4rem) auto;
 }
-figure.work-card img{
+.portraits a{
+  cursor: zoom-in;
+}
+.portraits img{
   display: block;
   width: 100%;
-  /* Fix a consistent height for all photos.  Use object-fit: cover so both
-     portrait and landscape orientations crop elegantly within the card. */
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: 50% 33%; /* center horizontally, show a bit more of the lower part */
-  border-radius: 12px 12px 0 0;
 }
-figure.work-card figcaption{
-  padding: 8px;
-  text-align: center;
-  font-size: 0.8rem;
+@media (max-width: 850px){
+  .portraits{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+  }
+}
+html:has(.portrait-viewer[open]){
+  overflow: hidden;
+}
+.portrait-viewer{
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+.portrait-viewer[open]{
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  padding: 3.25rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+.viewer-image img{
+  display: block;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.viewer-image{
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.viewer-controls{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  margin-top: .75rem;
+  font-size: .875rem;
+}
+.portrait-viewer button{
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--fg);
+  font: 300 1.5rem/1 var(--font-sans);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.portrait-viewer button:hover{
   color: var(--accent);
+}
+.viewer-close{
+  position: absolute;
+  top: .5rem;
+  right: 1rem;
 }
 
 /* Contact form */
@@ -737,15 +792,13 @@ section > h1, section > h2{
   border-right: 1px solid #444;
 }
 .materials{
-  margin: 2rem auto 0;
+  margin: 3rem auto 0;
   color: var(--accent);
   text-align: center;
   font-size: 0.85rem;
   text-wrap: balance;
 }
-.work-detail .materials{
-  margin-top: 3rem;
-}
+
 .work-detail > .italic:not(.works-details), .work-detail ol,
 .program-list ~ p.italic:not(.works-details){
   line-height: 1.8;
@@ -975,43 +1028,6 @@ main{
 }
 
 html, body{ overflow-x: hidden; } /* opzionale */
-
-/* Image preview modal */
-.image-modal{
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
-  animation: fadeIn 0.3s ease;
-}
-
-.image-modal img{
-  /* Limit enlarged photos to the site width and the viewport */
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(90vw, 1000px);
-  max-height: 90vh;
-  box-shadow: 0 0 16px rgba(0,0,0,0.5);
-}
-
-.image-modal-close{
-  position: absolute;
-  top: 16px;
-  right: 24px;
-  font-size: 2rem;
-  color: var(--fg);
-  cursor: pointer;
-}
-
-@keyframes fadeIn{
-  from{ opacity: 0; }
-  to{ opacity: 1; }
-}
-
 
 .media-embeds{
   margin: 2rem auto 0;

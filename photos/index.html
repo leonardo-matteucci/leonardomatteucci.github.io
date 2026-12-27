@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A selection of portrait and landscape photos of composer Leonardo Matteucci for press and publicity.">
+    <meta name="description" content="Portraits of composer Leonardo Matteucci by Lorenzo Chiacchieroni.">
     <title>Photos - Leonardo Matteucci</title>
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -36,29 +36,35 @@
   </nav>
 </header>
 <main id="main">
-  <div class="container">
+  <div class="container photo-container">
     <section class="latest-works">
       <h1 class="works-title">Photos</h1>
-      <div class="works-grid photo-grid">
-        <figure class="work-card">
-          <img src="../assets/graphics/photo-LC-12.jpg" alt="Portrait 12" loading="lazy" data-enlargeable>
-          <figcaption>© Lorenzo Chiacchieroni</figcaption>
-        </figure>
-        <figure class="work-card">
-          <img src="../assets/graphics/photo-LC-13.jpg" alt="Portrait 13" loading="lazy" data-enlargeable>
-          <figcaption>© Lorenzo Chiacchieroni</figcaption>
-        </figure>
-        <figure class="work-card">
-          <img src="../assets/graphics/photo-LC-14.jpg" alt="Portrait 14" loading="lazy" data-enlargeable>
-          <figcaption>© Lorenzo Chiacchieroni</figcaption>
-        </figure>
-        <figure class="work-card">
-          <img src="../assets/graphics/photo-LC-15.jpg" alt="Portrait 15" loading="lazy" data-enlargeable>
-          <figcaption>© Lorenzo Chiacchieroni</figcaption>
-        </figure>
+      <p class="page-note">© Lorenzo Chiacchieroni</p>
+      <div class="portraits">
+        <a href="/assets/graphics/photo-LC-12.jpg" aria-haspopup="dialog">
+          <img src="/assets/graphics/portraits/12.webp" width="1280" height="1600" alt="Black and white portrait of Leonardo Matteucci">
+        </a>
+        <a href="/assets/graphics/photo-LC-13.jpg" aria-haspopup="dialog">
+          <img src="/assets/graphics/portraits/13.webp" width="1280" height="1600" alt="Leonardo Matteucci looking into the camera">
+        </a>
+        <a href="/assets/graphics/photo-LC-14.jpg" aria-haspopup="dialog">
+          <img src="/assets/graphics/portraits/14.webp" width="1280" height="1600" alt="Leonardo Matteucci with his gaze lowered">
+        </a>
+        <a href="/assets/graphics/photo-LC-15.jpg" aria-haspopup="dialog">
+          <img src="/assets/graphics/portraits/15.webp" width="1280" height="1600" alt="Leonardo Matteucci in three-quarter profile">
+        </a>
       </div>
     </section>
   </div>
+  <dialog class="portrait-viewer" aria-label="Portraits by Lorenzo Chiacchieroni">
+    <button type="button" class="viewer-close" aria-label="Close" autofocus>×</button>
+    <div class="viewer-image" aria-live="polite"></div>
+    <div class="viewer-controls">
+      <button type="button" aria-label="Previous portrait" data-step="-1">←</button>
+      <a download>Download original</a>
+      <button type="button" aria-label="Next portrait" data-step="1">→</button>
+    </div>
+  </dialog>
 </main>
 <footer>
   <p>© 2026 Leonardo Matteucci</p>

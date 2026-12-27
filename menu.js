@@ -19,12 +19,26 @@ window.addEventListener('DOMContentLoaded', () => {
 
   menuToggle.addEventListener('change', updateScrollLock);
 
+  function closeMenu() {
+    menuToggle.checked = false;
+    updateScrollLock();
+  }
+
+  window.matchMedia('(max-width: 768px)').addEventListener('change', () => {
+    if (menuToggle.checked) closeMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.checked) {
+      closeMenu();
+      menuToggle.focus({ preventScroll: true });
+    }
+  });
+
   document.addEventListener('click', (e) => {
     if (!menuToggle.checked) return;
     const header = document.querySelector('header');
     if (!header.contains(e.target)) {
-      menuToggle.checked = false;
-      updateScrollLock();
+      closeMenu();
     }
   });
   updateScrollLock();

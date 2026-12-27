@@ -274,6 +274,14 @@ nav{
 .latest-works > .works-title{
   margin-bottom: 2rem;
 }
+.latest-works > .works-title:has(+ .project-credit){
+  margin-bottom: .5rem;
+}
+.project-credit{
+  margin: 0 0 2rem;
+  font-size: .9rem;
+  text-wrap: balance;
+}
 .works-grid:not(.about-grid) > article.work-card{
   display: flex;
   flex-direction: column;

@@ -1,39 +1,33 @@
-window.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  if (!form) return;
+const form = document.getElementById('contact-form');
+const statusLine = document.getElementById('form-status');
+const send = form.querySelector('button[type="submit"]');
 
-  function showMessage(msg, isSuccess = false) {
-    status.textContent = msg;
-    status.classList.toggle('ok', isSuccess);
-    status.classList.toggle('error', !isSuccess);
-    setTimeout(() => { status.textContent = ''; }, 4000); // clears after 2s
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    showMessage('Sending...');
-    const data = new FormData(form);
-
-    try {
-      const response = await fetch(form.action, {
-        method: form.method,
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (response.ok) {
-        form.reset();
-        showMessage('Message sent.', true);
-      } else {
-        const result = await response.json();
-        showMessage(result.errors
-          ? result.errors.map(err => err.message).join(', ')
-          : 'Send failed.');
-      }
-    } catch {
-      showMessage('Network error.');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (send.disabled) return;
+  send.disabled = true;
+  statusLine.textContent = 'Sending…';
+  try {
+    const response = await fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+    if (response.ok) {
+      form.reset();
+      statusLine.textContent = 'Message sent.';
+    } else {
+      const result = await response.json().catch(() => ({}));
+      statusLine.textContent = result.errors?.map(error => error.message).join(' ')
+        || 'Unable to send. Please try again or email me directly.';
     }
-  });
+  } catch {
+    statusLine.textContent = 'Unable to connect. Please try again or email me directly.';
+  } finally {
+    send.disabled = false;
+  }
 });
 
+form.addEventListener('input', () => {
+  if (!send.disabled) statusLine.textContent = '';
+});

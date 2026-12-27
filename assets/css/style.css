@@ -44,8 +44,7 @@ a:hover{
   outline: 1px solid var(--fg);
   outline-offset: 4px;
 }
-.about-grid p a:not(.tag), .materials a, .work-meta a, .page-note a, .viewer-controls a,
-.work-card > a, .text-link, .event-place a, .program-title a{
+main a:not(:has(img)), .text-link{
   text-decoration: underline;
   text-decoration-color: #505050;
   text-underline-offset: 0.3em;
@@ -80,7 +79,7 @@ header{
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 48px;
+  width: 44px;
   height: auto;
 }
 .nav-list{
@@ -116,7 +115,7 @@ header{
   .logo{
     position: static;
     transform: none;
-    width: clamp(26px, 7vw, 32px);
+    width: clamp(24px, 6.5vw, 30px);
   }
   .logo + span{ display: none; }
   .nav-list a{
@@ -398,6 +397,24 @@ header{
 .event-program :is(h2,h3) .tag{
   margin: 0;
 }
+.event-program .event-work{
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem .65rem;
+  margin-top: .5rem;
+  font-size: .95rem;
+  color: var(--fg);
+}
+.event-work .tag{ margin: 0; }
+.event-program .event-performers{
+  margin-top: .75rem;
+  font-size: .85rem;
+  line-height: 1.65;
+  font-style: italic;
+  text-wrap: balance;
+}
+.event-program .event-work + .event-performers{ margin-top: 1rem; }
 .event-place{
   text-align: right;
 }
@@ -441,7 +458,7 @@ header{
   .event-card time span:last-child{ margin-left: auto; }
   .event-place{ margin-top: 1rem; }
   .event-card p{ font-size: .85rem; }
-  .event-program :is(h2,h3):has(.tag){ margin-bottom: .6rem; }
+  .event-program .event-work{ font-size: .925rem; }
 }
 
 /* Portraits retain the photographer’s full frame. */
@@ -587,8 +604,16 @@ footer p{
 .align-center{
   text-align: center;
 }
-.align-right{
-  text-align: right;
+.credit{
+  max-width: var(--note-width);
+  margin: 2rem auto 0;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.85;
+}
+.brochure-gallery + .credit{
+  margin: 1rem auto 2rem;
+  font-size: .85rem;
 }
 
 .works-title{
@@ -669,7 +694,7 @@ section{
 .work-detail ol li + li{
   margin-top: 1em;
 }
-.recording, .work-detail > .soundcloud-player{
+.recording{
   margin: 2rem 0 0;
 }
 .recording figcaption{
@@ -678,6 +703,12 @@ section{
   text-wrap: balance;
   color: var(--accent-hover);
   margin-top: .75rem;
+}
+
+/* Allow a line break between performers, keeping each name together. */
+.event-performers > span, .recording figcaption > span{
+  display: inline-block;
+  max-width: 100%;
 }
 
 /* Instruments and equipment */
@@ -861,9 +892,6 @@ section{
   width: 100%;
   height: auto;
   border-radius: 6px;
-}
-.brochure-gallery + .separator{
-  margin-top: clamp(20px, 4vw, 36px);
 }
 
 main{

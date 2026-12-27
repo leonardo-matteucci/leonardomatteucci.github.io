@@ -2,7 +2,7 @@ User-agent: *
 Disallow:
 
 # Specify path to favicon
-Allow: /assets/logos/lm-logo-favicon.svg
+Allow: /assets/logos/lm-circle.svg
 Allow: /favicon.ico
 
 Sitemap: https://www.leonardomatteucci.com/sitemap.xml

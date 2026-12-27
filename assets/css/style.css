@@ -937,13 +937,7 @@ section > h1, section > h2{
   font-weight: 300;
   font-size: calc(1em - 1pt);
 }
-.program-edition{
-  font-size: 0.875em;
-  color: var(--accent);
-  font-weight: 300;
-  white-space: nowrap;
-}
-.program-list + p.italic, .program-list + .gray + p.italic{
+.program-list + p.italic{
   margin-top: 2.5rem;
 }
 .program-intermission{

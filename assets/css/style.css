@@ -61,38 +61,26 @@ main a:hover, main a:focus-visible, footer a:is(:hover, :focus-visible){
   padding: 0 32px;
 }
 
+/* Navigation */
+html{
+  scroll-padding-top: 4rem;
+}
 header{
-  box-sizing: border-box;
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 16px;
-  letter-spacing: 0.02em;
+  letter-spacing: .02em;
 }
-
 .logo{
   position: absolute;
   left: 16px;
-  display: flex;
-  align-items: center;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: auto;
 }
-
-/* Toggle base */
-#menu-toggle{ display:none; }
-
-nav{
-  display: flex;
-  justify-content: center;
-  margin: 0 auto;
-}
-
 .nav-list{
   list-style: none;
   margin: 0;
@@ -100,16 +88,72 @@ nav{
   display: flex;
   gap: 24px;
   justify-content: center;
+  align-items: center;
 }
-.nav-list li a{
+.nav-list a{
   padding: 8px 0;
   border-bottom: 1px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-  font-weight: 300;
+  transition: color .2s, border-color .2s;
 }
-.nav-list li a:hover, .nav-list li a.active{
+.nav-list a:is(:hover, :focus-visible, .active){
   color: var(--accent);
   border-color: var(--accent);
+}
+
+/* On phones the monogram takes the place of the Home label. */
+@media (max-width: 43em){
+  header{
+    padding-inline: min(5vw, 20px);
+    letter-spacing: .01em;
+  }
+  .nav-list{
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 6px 0;
+    font-size: clamp(.76rem, 3.65vw, .95rem);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .logo{
+    position: static;
+    transform: none;
+    width: clamp(29px, 8.5vw, 36px);
+  }
+  .logo + span{ display: none; }
+  .nav-list a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 44px;
+    padding: 0 5px;
+    margin-inline: -5px;
+    border: 0;
+  }
+  .nav-list a::after{
+    content: "";
+    position: absolute;
+    inset: auto 5px 5px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .nav-list a:is(:hover, :focus-visible, .active)::after{
+    opacity: 1;
+  }
+}
+
+/* Keep the links balanced on extra narrow screens and at large text sizes. */
+@media (max-width: 19.99em){
+  html{ scroll-padding-top: 7rem; }
+  .nav-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    font-size: .875rem;
+  }
 }
 
 /* Skip link for accessibility */
@@ -122,7 +166,9 @@ nav{
   overflow: hidden;
 }
 .skip-link:focus{
-  position: static;
+  position: fixed;
+  top: 8px;
+  left: 8px;
   width: auto;
   height: auto;
   padding: 8px;
@@ -492,16 +538,6 @@ html:has(.portrait-viewer[open]){
   transform: translateY(-2px);
 }
 
-/* Logo styling */
-.logo img{
-  height: 48px;
-  width: auto;
-}
-
-.logo{
-  margin-right: 1.5rem;
-}
-
 /* Shared contact and credits */
 footer{
   padding: 40px 16px;
@@ -524,155 +560,6 @@ footer p{
   }
   .work-card, .event-card{
     padding: 20px;
-  }
-}
-
-/* Base icon (desktop hidden) */
-.menu-icon{
-  display: none;
-  cursor: pointer;
-  z-index: 1101;
-}
-.menu-icon span{
-  display: block;
-  background: var(--fg);
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.2s ease;
-  transform-origin: center;
-}
-
-@media (max-width: 768px){
-  /* Header mobile */
-  header{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 12px;
-    padding-right: calc(16px + env(safe-area-inset-right, 0px));
-    overflow: visible;
-  }
-
-  #menu-toggle{
-    display: block;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-  }
-
-  /* Icona hamburger nel flusso, box 44×44 */
-  label.menu-icon{
-    position: relative;
-    right: auto;
-    margin-left: auto;
-    margin-right: 0;
-    width: 44px;
-    height: 44px;
-    display: inline-block;
-    color: var(--fg);
-    -webkit-tap-highlight-color: transparent;
-    overflow: visible;
-    padding: 0;
-
-    z-index: 1101;
-    line-height: 0;}
-  /* Accessible focus ring */
-  #menu-toggle:focus-visible + label.menu-icon{
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-    border-radius: var(--card-radius);
-  }
-
-  /* Barre assolute, centrate nel box */
-  label.menu-icon span{
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 26px;
-    height: 1.2px;
-    background: currentColor;
-    border-radius: 999px;
-    transform-origin: 50% 50%;
-    transition:
-      transform 260ms cubic-bezier(.2,.7,.2,1),
-      opacity 180ms linear;
-    will-change: transform, opacity;
-  }
-
-/* Hamburger layout (3 lines around the center) */
-  label.menu-icon span:nth-child(1){ transform: translate(-50%, -50%) translateY(-9px); }
-  label.menu-icon span:nth-child(2){ transform: translate(-50%, -50%); }
-  label.menu-icon span:nth-child(3){ transform: translate(-50%, -50%) translateY( 9px); }
-
-  /* Open state → elegant X exactly centered (no horizontal drift) */
-  #menu-toggle:checked + label.menu-icon span:nth-child(1){
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-  #menu-toggle:checked + label.menu-icon span:nth-child(2){
-    opacity: 0;
-  }
-  #menu-toggle:checked + label.menu-icon span:nth-child(3){
-    transform: translate(-50%, -50%) rotate(-45deg);
-  }
-
-  label.menu-icon:hover span{ opacity: .9; }
-  @media (prefers-reduced-motion: reduce){
-    label.menu-icon span{ transition: none; }
-  }
-
-  /* Overlay nav */
-  header nav{
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100vh;
-    height: 100dvh;
-    overflow-y: auto;
-    justify-content: safe center;
-    padding-block: 4.5rem;
-    box-sizing: border-box;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    transform: translateY(-100%);
-    visibility: hidden;
-    transition: transform 0.3s ease-in-out, visibility 0s 0.3s;
-    z-index: 1000;
-    pointer-events: none;
-  }
-  #menu-toggle:checked + label.menu-icon + nav{
-    visibility: visible;
-    transition-delay: 0s;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  /* Lista nav mobile */
-  header nav ul.nav-list{
-    flex-direction: column;
-    gap: clamp(0px, 2vh, 20px);
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    font-size: 1.2em;
-  }
-  header nav ul.nav-list li{
-    text-align: center;
-  }
-  header nav ul.nav-list li a{
-    display: inline-block;
-    padding: 9px 48px;
-    border-width: 1px;
-    width: fit-content;
-    text-align: center;
-  }
-
-  /* Keep the same mark visible when the mobile menu opens. */
-  .logo{
-    position: relative;
-    left: auto;
-    z-index: 1101;
-    margin: 0;
   }
 }
 
@@ -933,10 +820,6 @@ section{
 
 main{
   flex: 1;
-  padding-top: 59px;
-}
-@media (max-width: 768px){
-  main{ padding-top: 73px; }
 }
 
 .separator{

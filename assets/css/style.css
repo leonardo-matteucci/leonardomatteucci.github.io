@@ -1,19 +1,12 @@
 :root{
-  --bg: #000000;      /* pure black background */
-  --fg: #DDDDDD;      /* light grey for primary text */
-  --accent: #888888;  /* medium grey for accents and links */
-  --accent-hover: #AAAAAA; /* slightly lighter grey on hover */
-  --border: #1A1A1A;  /* dark border colour for subtle delineation */
-  --card-bg-start: #000000;
-  --card-bg-end: #000000;
+  --bg: #000000;
+  --fg: #DDDDDD;
+  --accent: #999999;
+  --accent-hover: #AAAAAA;
+  --border: #1A1A1A;
+  --card-radius: 12px;
+  --card-gap: 16px;
   --font-sans: 'Poppins', sans-serif;
-}
-
-.work-card.upcoming{
-  opacity: 0.5;
-  pointer-events: none;
-  box-shadow: none;
-  transition: none;
 }
 
 /* Base styles */
@@ -45,16 +38,31 @@ a{
 a:hover{
   color: var(--accent);
 }
+:focus-visible{
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+.about-grid p a:not(.tag), .materials a, .work-meta a, .page-note a, .viewer-controls a,
+.work-card > a, .text-link, .event-place a{
+  text-decoration: underline;
+  text-decoration-color: #505050;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+main a:hover, main a:focus-visible, footer a:is(:hover, :focus-visible){
+  text-decoration-color: currentColor;
+}
 
 /* Layout container to constrain content width */
 .container{
-  max-width: 1000px;
+  max-width: 968px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 32px;
 }
 
 header{
-  /* Keep the header fixed at the top of the viewport on scroll */
+  box-sizing: border-box;
   position: fixed;
   top: 0;
   left: 0;
@@ -62,7 +70,6 @@ header{
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   z-index: 1000;
-  /* Use flexbox to centre the navigation */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -70,7 +77,6 @@ header{
   letter-spacing: 0.02em;
 }
 
-/* Logo anchored to the left of the header */
 .logo{
   position: absolute;
   left: 16px;
@@ -82,7 +88,6 @@ header{
 #menu-toggle{ display:none; }
 
 nav{
-  /* Do not force the nav to occupy all available space; let it size to its contents */
   display: flex;
   justify-content: center;
   margin: 0 auto;
@@ -98,7 +103,7 @@ nav{
 }
 .nav-list li a{
   padding: 8px 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 1px solid transparent;
   transition: color 0.2s, border-color 0.2s;
   font-weight: 300;
 }
@@ -106,7 +111,6 @@ nav{
   color: var(--accent);
   border-color: var(--accent);
 }
-.nav-list .nav-logo{ display:none; }
 
 /* Skip link for accessibility */
 .skip-link{
@@ -127,128 +131,128 @@ nav{
   z-index: 1001;
 }
 
-/* Hero section on the home page */
-.hero{
-  text-align: center;
-  padding: 180px 16px;
-  color: var(--fg);
-  position: relative;
-  margin-top: 0;
-  overflow: hidden;
-  /* Ensure hero content floats above the portrait and decorative graphics */
-  z-index: 0;
+/* Home */
+.home-intro.latest-works{
+  margin-bottom: 0;
 }
-
-.hero-logo{
+.home-artwork{
   display: block;
-  margin: 1.5em auto 0;
-  margin-bottom: -5em;
-  max-width: 100%;
-  width: clamp(160px, 28vw, 80px);
-  opacity: 0.75;
-  transition: opacity 0.3s;
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+}
+.home-works, .home-events{
+  margin-block: clamp(2rem, 4vw, 3rem);
+}
+.section-title{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+}
+.section-title h2{
+  margin: 0;
+}
+.section-title a{
+  color: var(--accent-hover);
+  font-size: .9rem;
+}
+.section-title a:hover{ color: var(--fg); }
+@media (min-width: 741px) and (max-width: 920px){
+  .home-works .works-grid{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px){
+  .home-works .works-grid{
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px){
+  .section-title{ margin-bottom: 1.125rem; }
+  .section-title h2{ font-size: 1.25rem; }
+  .section-title a{ font-size: .85rem; }
 }
 
-.hero-logo:hover{
-  opacity: 1;
-}
-
-/* Hide the portrait overlay on the hero section for a cleaner introduction */
-.hero::before{
-  content: none; /* keep overlay disabled without shadowing later rules */
-}
-
-.hero h1{
-  font-size: 2rem;
-  font-style: normal;
-  font-weight: 300;
-  letter-spacing: 0.05em;
-  text-align: center;
-  margin-top: -43px;
-  margin-bottom: 0px;
-}
-
-.tagline{
-  font-size: 1.1rem;
-  font-style: normal;
-  font-weight: 300;
-  letter-spacing: 0.1em;
-  text-align: center;
-  margin-top: 0px;
-  margin-bottom: 0px;
-  opacity: 0.9;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Buttons */
-.btn{
-  display: inline-block;
-  background: var(--accent);
-  color: #fff;
-  border-radius: 4px;
-  transition: background-color 0.2s, color 0.2s; /* fixed */
-  font: inherit; /* ensure buttons match link typography */
-}
-
-.btn.secondary{
-  display: inline-block;
-  padding: 8px 20px;
-  background: transparent;
-  color: var(--accent);
-  border-radius: 4px;
-  border: 1px solid var(--accent);
-  transition: background-color 0.2s, color 0.2s; /* fixed */
-}
-.btn.secondary:hover{
-  background: var(--accent);
-  color: #ffffff;
-}
-
-
-.latest-works, .upcoming-event{
-  padding: 16px 16px;
-}
-.latest-works h2, .upcoming-event h2{
-  text-align: center;
-  margin-bottom: 32px;
-}
 .works-grid{
   display: grid;
-  gap: 32px;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  margin-bottom: 32px;
+  gap: var(--card-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 
-.about-grid .about-bio-card{
-  grid-column: 1 / -1;
-  padding: 32px;
+/* About */
+.about-grid{
+  grid-template-columns: minmax(0, 1fr);
+}
+.about-grid > .work-card{
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  line-height: 1.75;
+}
+.study-details{
+  display: block;
+  margin-top: .5em;
+}
+.about-grid p:last-child{
+  margin-bottom: 0;
+}
+@media (min-width: 880px){
+  .about-grid{
+    grid-template-columns: 1.65fr 1fr;
+  }
 }
 
 /* Cards */
-/* Card components on a dark background */
-.work-card, .event-card, figure.work-card{
-  /* Cards are solid black with a subtle border and shadow */
-  background: var(--card-bg-start);
+.work-card, .event-card{
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   padding: 24px;
-  transition: transform 0.2s
+  transition: border-color 0.2s;
 }
-.work-card:hover, .event-card:hover, figure.work-card:hover{
-  transform: translateY(-4px);
+.work-card:not(.upcoming):hover, .event-card:hover,
+.work-card:focus-within, .event-card:focus-within{
+  border-color: #383838;
 }
-.work-card h3{
+.work-card h3, .event-card h3{
+  margin-top: 0;
+  font-size: 1.13rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.latest-works > .works-title{
+  margin-bottom: 2rem;
+}
+.latest-works > .works-title:has(+ .page-note){
+  margin-bottom: .5rem;
+}
+.page-note{
+  margin: 0 0 2rem;
+  color: var(--accent);
+  text-align: center;
+  font-size: .9rem;
+  text-wrap: balance;
+}
+.works-grid:not(.about-grid) > article.work-card{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.work-card > h3 + p{
   margin-top: 0;
 }
+.work-card > a{
+  margin-top: auto;
+  font-size: 0.875rem;
+  color: var(--accent-hover);
+}
+.work-card > a:hover{
+  color: var(--fg);
+}
 
-/* Ensure year labels in work titles are separated from the title text */
 .work-card h3 .works-details{
-  margin-left: 0.4em;
-  font-weight: 300;
-  color: var(--accent);
-  font-size: 0.9em;
+  margin-right: .5rem;
 }
 
 .work-card hr{
@@ -259,89 +263,203 @@ nav{
 
 /* Upcoming works are displayed in a muted style and are not interactive */
 .work-card.upcoming{
-  opacity: 0.5;
   pointer-events: none;
-  box-shadow: none;
-  transition: none;
-}
-.work-card.upcoming h3, .work-card.upcoming p{
   color: var(--accent);
 }
-.work-card.upcoming:hover{
-  transform: none;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+.work-card.upcoming .tag{
+  color: var(--accent);
+  background: #101010;
+}
+.work-card.upcoming p{
+  margin-bottom: 0;
 }
 
-.event-card p{
-  margin: 0.25rem 0;
+/* Concert listings */
+.event-list{
+  display: grid;
+  gap: var(--card-gap);
 }
-
-.event-card h3{
-  margin-top: 0;
+.event-list .event-card{
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr) 28%;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding: 26px 28px;
 }
-
-/* Adjust spacing between upcoming and past events to tighten layout */
-.upcoming-event{
-  margin-bottom: 18px;
+.event-card time{
+  display: grid;
+  align-items: center;
+  column-gap: 1rem;
+  border-right: 1px solid var(--border);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  grid-template-columns: 2.75rem 1fr;
 }
-/* Add consistent spacing below the single event card */
-.upcoming-event .work-card{
-  margin-bottom: 32px; /* matches .works-grid gap/margin */
-}
-
-.past-events{
-  margin-top: 48px;
-}
-
-/* Figures within photos page */
-figure.work-card{
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-figure.work-card img{
-  display: block;
-  width: 100%;
-  /* Fix a consistent height for all photos.  Use object-fit: cover so both
-     portrait and landscape orientations crop elegantly within the card. */
-  height: 220px;
-  object-fit: cover;
-  object-position: 50% 33%; /* center horizontally, show a bit more of the lower part */
-  border-radius: 12px 12px 0 0;
-}
-figure.work-card figcaption{
-  padding: 8px;
+.event-card .event-day{
+  grid-row: span 2;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.event-card time span:last-child{
   color: var(--accent);
 }
-
-/* Contact form */
-.contact-form{
+.event-program h2, .event-program h3{
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 500px;
-  margin: 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  font-size: 1.13rem;
+  margin: 0;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
 }
-.contact-form label{
-  font-weight: 300;
+.event-card p{
+  font-size: .9rem;
+  color: var(--accent-hover);
+  margin: .25rem 0 0;
+  text-wrap: pretty;
 }
-.contact-form input, .contact-form textarea{
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: var(--font-sans);
+.event-card p a{
+  color: inherit;
+}
+.event-card p a:hover{ color: var(--fg); }
+.event-card .tag{
+  margin: 0 0 0 .65rem;
+  vertical-align: middle;
+  font-size: .73rem;
+  color: #bdbdbd;
+  letter-spacing: normal;
+}
+.event-program :is(h2,h3) .tag{
+  margin: 0;
+}
+.event-place{
+  text-align: right;
+}
+.event-place p:first-child{
+  margin: 0;
   font-size: 1rem;
   color: var(--fg);
-  background: var(--card-bg-start);
-
-    /* Prevent resizing of the message box to maintain layout integrity */
-    resize: none;
 }
-.contact-form .btn{
-  align-self: flex-start;
+.event-place a{
+  display: inline-block;
+  margin-top: .6rem;
+  font-size: .825rem;
+}
+@media (max-width: 850px){
+  .event-list .event-card{
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem 1.5rem;
+    padding: 22px;
+  }
+  .event-card time{
+    grid-row: 1 / 3;
+    column-gap: .5rem;
+  }
+  .event-place{ text-align: left; }
+  .event-place p:first-child{ font-size: .95rem; }
+}
+@media (max-width: 600px){
+  .event-list .event-card{
+    display: block;
+    padding: 20px;
+  }
+  .event-card time{
+    display: flex;
+    gap: .3rem;
+    padding-bottom: .85rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .event-card .event-day{ font-size: inherit; }
+  .event-card time span:last-child{ margin-left: auto; }
+  .event-place{ margin-top: 1rem; }
+  .event-card p{ font-size: .85rem; }
+  .event-program :is(h2,h3):has(.tag){ margin-bottom: .6rem; }
+}
+
+/* Portraits retain the photographer’s full frame. */
+.portraits{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--card-gap);
+  margin: 0 auto;
+}
+.portraits a.work-card{
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.portraits img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 850px){
+  .portraits{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+  }
+}
+html:has(.portrait-viewer[open]){
+  overflow: hidden;
+}
+.portrait-viewer{
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+.portrait-viewer[open]{
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  padding: 3.25rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+.viewer-image img{
+  display: block;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.viewer-image{
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.viewer-controls{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  margin-top: .75rem;
+  font-size: .875rem;
+}
+.portrait-viewer button{
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--fg);
+  font: 300 1.5rem/1 var(--font-sans);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.portrait-viewer button:hover{
+  color: var(--accent);
+}
+.viewer-close{
+  position: absolute;
+  top: .5rem;
+  right: 1rem;
 }
 
 /* Social links */
@@ -350,7 +468,7 @@ figure.work-card figcaption{
   display: flex;
   gap: 16px;
   justify-content: center;
-  margin-top: 16px;
+  margin: 16px 0 0;
   padding: 0;
 }
 .social-links li a{
@@ -362,7 +480,6 @@ figure.work-card figcaption{
   color: var(--accent);
 }
 
-/* Social icon images: set consistent sizing and hover effects */
 .social-links img{
   width: 21px;
   height: 21px;
@@ -377,7 +494,6 @@ figure.work-card figcaption{
 
 /* Logo styling */
 .logo img{
-  /* Constrain logo height so it fits neatly within the header */
   height: 48px;
   width: auto;
 }
@@ -386,52 +502,28 @@ figure.work-card figcaption{
   margin-right: 1.5rem;
 }
 
-/* Footer styling restored from the original design */
+/* Shared contact and credits */
 footer{
   padding: 40px 16px;
   border-top: 1px solid var(--border);
   text-align: center;
   font-size: 0.9rem;
-  /* Allow footer to push to the bottom of the viewport when content is short */
   margin-top: auto;
+  overflow-wrap: anywhere;
+}
+footer p{
+  margin: .75rem 0 0;
+  font-size: .85rem;
+  color: var(--accent);
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .hero{
-    padding: 80px 12px;
+@media (max-width: 600px){
+  .container{ padding-inline: 20px; }
+  .works-grid{
+    grid-template-columns: minmax(0, 1fr);
   }
-  .hero h1{
-    font-size: 1.7rem;
-    margin-top: 1em;
-  }
-
-  /* Tagline smaller */
-  .tagline {
-    font-size: 1rem;
-    letter-spacing: 0.05em;
-  }
-
-  /* Hero logo smaller under tagline */
-  .hero-logo {
-    width: 100px;      /* or tweak to taste */
-    margin-top: 1.5em;   /* optional extra spacing */
-    margin-bottom: -2em; /* keep balance if needed */
-  }
-}
-
-/* Additional mobile adjustments for instrumentation lists */
-@media (max-width: 600px) {
-  .instrumentation-list{
-    margin: 2em auto;
-  }
-  .instrumentation-list > li{
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .instrumentation-list > li > ul{
-    margin-left: 0;
-    text-align: left;
+  .work-card, .event-card{
+    padding: 20px;
   }
 }
 
@@ -439,14 +531,14 @@ footer{
 .menu-icon{
   display: none;
   cursor: pointer;
-  z-index: 1101;               /* sopra il nav overlay */
+  z-index: 1101;
 }
 .menu-icon span{
   display: block;
   background: var(--fg);
   border-radius: 2px;
   transition: transform 0.3s ease, opacity 0.2s ease;
-  transform-origin: center;    /* rotazione centrata = meno sporgenze */
+  transform-origin: center;
 }
 
 @media (max-width: 768px){
@@ -460,27 +552,35 @@ footer{
     overflow: visible;
   }
 
+  #menu-toggle{
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
   /* Icona hamburger nel flusso, box 44×44 */
   label.menu-icon{
-    position: relative;          /* box di riferimento per le barre */
+    position: relative;
     right: auto;
-    margin-left: auto;           /* spinge a destra nel flex */
-    margin-right: 12px;
+    margin-left: auto;
+    margin-right: 0;
     width: 44px;
     height: 44px;
     display: inline-block;
     color: var(--fg);
     -webkit-tap-highlight-color: transparent;
-    overflow: visible;           /* no clipping */
-    padding: 0;                  /* niente padding che sposta il centro */
+    overflow: visible;
+    padding: 0;
 
     z-index: 1101;
     line-height: 0;}
   /* Accessible focus ring */
-  label.menu-icon:focus-visible{
+  #menu-toggle:focus-visible + label.menu-icon{
     outline: 2px solid currentColor;
     outline-offset: 4px;
-    border-radius: 10px;
+    border-radius: var(--card-radius);
   }
 
   /* Barre assolute, centrate nel box */
@@ -488,8 +588,8 @@ footer{
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 26px;                     /* refined length for balance */
-    height: 1.2px;                     /* thin, crisp */
+    width: 26px;
+    height: 1.2px;
     background: currentColor;
     border-radius: 999px;
     transform-origin: 50% 50%;
@@ -515,7 +615,6 @@ footer{
     transform: translate(-50%, -50%) rotate(-45deg);
   }
 
-  /* Subtle polish on hover/active (doesn't change header height) */
   label.menu-icon:hover span{ opacity: .9; }
   @media (prefers-reduced-motion: reduce){
     label.menu-icon span{ transition: none; }
@@ -526,16 +625,24 @@ footer{
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    justify-content: safe center;
+    padding-block: 4.5rem;
+    box-sizing: border-box;
     background: var(--bg);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     transform: translateY(-100%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 1000;                /* sotto l’icona (che sta sopra) */
+    visibility: hidden;
+    transition: transform 0.3s ease-in-out, visibility 0s 0.3s;
+    z-index: 1000;
     pointer-events: none;
   }
   #menu-toggle:checked + label.menu-icon + nav{
+    visibility: visible;
+    transition-delay: 0s;
     transform: translateY(0);
     pointer-events: auto;
   }
@@ -543,7 +650,7 @@ footer{
   /* Lista nav mobile */
   header nav ul.nav-list{
     flex-direction: column;
-    gap: auto;
+    gap: clamp(0px, 2vh, 20px);
     padding: 0;
     margin: 0;
     width: 100%;
@@ -560,29 +667,13 @@ footer{
     text-align: center;
   }
 
-  header nav ul.nav-list .nav-logo{
-    display: flex;
-    justify-content: center;
-    margin-top: 0;
-    margin-bottom: 0px;
-  }
-  header nav ul.nav-list .nav-logo a{
-    padding: 0;
-    border: none;
-  }
-  header nav ul.nav-list .nav-logo img{
-    width: 80px;
-    height: auto;
-  }
-
-  /* Logo nel flusso normale */
+  /* Keep the same mark visible when the mobile menu opens. */
   .logo{
-    position: static;
+    position: relative;
+    left: auto;
+    z-index: 1101;
     margin: 0;
   }
-
-  /* Hero testo a sinistra */
-  .hero{ text-align: left; }
 }
 
 /* Utility classes */
@@ -595,9 +686,9 @@ footer{
 .align-right{
   text-align: right;
 }
-/* Uniform title styling across all pages.  Ensure titles sit at the same height
-   by resetting the top margin and providing a consistent bottom margin. */
+
 .works-title{
+  text-wrap: balance;
   font-size: 1.5rem;
   font-weight: 300;
   text-align: center;
@@ -606,71 +697,101 @@ footer{
 }
 .works-details{
   color: var(--accent);
-  margin-left: 0.4em;
   font-weight: 300;
   font-size: 0.9em;
 }
 .duration{
-  margin-bottom: 1em;
-  font-size: 1.15em;
+  margin: 0 auto 2rem;
+  padding: .4rem 0;
+  font-size: 1rem;
 }
 
-/* Global spacing for sections: add breathing room above and below each section */
 section{
-  /* Reduce vertical spacing between sections for a tighter, more cohesive layout */
-  margin-top: 48px;
-  margin-bottom: 48px;
+  margin-block: 48px;
+}
+@media (min-width: 601px){
+  .container > section:first-child{ padding-top: 16px; }
+  .container > section:last-child{ padding-bottom: 16px; }
 }
 
-/* Uniform heading spacing for sections */
-section > h1, section > h2{
+/* Work pages */
+.work-detail, section > p.italic:not(.works-details){
+  max-width: 760px;
+  margin-inline: auto;
+}
+.works-title .works-details, h3 .works-details{
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: .4em;
+}
+.work-meta{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 5vw, 3rem);
+  color: var(--accent);
+  margin: 0;
+}
+.work-meta a{
+  font-size: 0.9rem;
+  padding: .4rem 0;
+}
+.materials{
+  margin: 3rem auto 0;
+  color: var(--accent);
   text-align: center;
-  margin-top: 0;
-  margin-bottom: 1rem;
-  font-weight: 300;
+  font-size: 0.85rem;
+  text-wrap: balance;
 }
 
+.work-detail > .italic:not(.works-details), .work-detail ol,
+.program-list ~ p.italic:not(.works-details){
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.work-detail ol li + li{
+  margin-top: 1em;
+}
+.work-detail > .youtube-player, .work-detail > .soundcloud-player{
+  margin-top: 2rem;
+}
 .instrumentation-list{
   list-style: none;
-  padding: 24px;
-  background: var(--card-bg-start);
+  padding: 12px 24px;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  /* Centre the instrumentation list and constrain its width for better readability */
-  /* Provide generous margins around instrumentation lists and narrow the
-     column width slightly so the content is more centred on wide screens. */
+  border-radius: var(--card-radius);
   margin: 2em auto;
   max-width: 580px;
-  text-align: left;
 }
-/* Each top-level instrument becomes a row with the instrument name on the left and
-   optional additional equipment on the right. A subtle divider separates rows. */
 .instrumentation-list > li{
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  font-weight: 300;
-  padding: 0.5em 0;
-  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7em 0;
 }
-.instrumentation-list > li:last-child{
-  border-bottom: none;
+.instrumentation-list > li + li{
+  border-top: 1px solid var(--border);
 }
 .instrumentation-list > li > ul{
   margin: 0;
-  padding: 0;
-  list-style: none;
-  margin-left: auto;
-  /* Allow more space for auxiliary equipment */
   max-width: 55%;
-  /* Align additional instrumentation to the right */
   text-align: right;
-}
-.instrumentation-list > li > ul li{
-  font-weight: 300;
-  opacity: 0.8;
   font-style: italic;
-  margin: 0 0 0.3em 0;
+  color: var(--accent-hover);
+}
+@media (max-width: 600px){
+  .instrumentation-list{
+    padding: 8px 18px;
+  }
+  .instrumentation-list > li{
+    display: block;
+  }
+  .instrumentation-list > li > ul{
+    max-width: none;
+    text-align: left;
+    margin-top: .3em;
+  }
 }
 
 /* Tag styling for instrumentation on overview pages (works & home) */
@@ -697,9 +818,9 @@ section > h1, section > h2{
 .reach-touch-program{
   list-style: none;
   padding: 12px 14px;
-  background: var(--card-bg-start);
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--card-radius);
   margin: 0.9em auto;
   max-width: 480px;
   font-style: italic;
@@ -755,10 +876,14 @@ section > h1, section > h2{
 .reach-touch-program .program-instrumentation{
   display: block;
   margin-top: 0.18em;
-  line-height: 1.14;
+  line-height: 1.45;
+  text-wrap: balance;
   opacity: 0.82;
   font-weight: 300;
   font-size: calc(1em - 1pt);
+}
+.program-list + p.italic{
+  margin-top: 2.5rem;
 }
 .program-intermission{
   max-width: 480px;
@@ -768,7 +893,11 @@ section > h1, section > h2{
   font-weight: 300;
 }
 .works-premiere{
-  margin-top: 1em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--accent-hover);
+  font-size: 0.9rem;
+  margin: 2rem 0;
 }
 .gray{
   color: var(--accent);
@@ -782,108 +911,39 @@ section > h1, section > h2{
 .brochure-gallery{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: clamp(16px, 4vw, 32px);
+  gap: var(--card-gap);
   margin: 2.5rem auto 0;
   max-width: min(1000px, 100%);
 }
 .brochure-gallery figure{
   margin: 0;
   padding: clamp(12px, 2vw, 20px);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--card-radius);
   border: 1px solid var(--border);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.18);
 }
 .brochure-gallery img{
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  border-radius: 6px;
 }
 .brochure-gallery + .separator{
   margin-top: clamp(20px, 4vw, 36px);
 }
 
-/* Ensure the main content stretches to fill available space for a sticky footer */
 main{
   flex: 1;
-/* Offset the page content so it isn't hidden beneath the fixed header */
-  padding-top: 57px;
+  padding-top: 59px;
+}
+@media (max-width: 768px){
+  main{ padding-top: 73px; }
 }
 
-
-/* 1) Gear sempre sotto (se lo vuoi anche su desktop) */
-.instrumentation-list > li{
-  flex-direction: column;
-  align-items: flex-start;
-}
-.instrumentation-list > li > ul{
-  max-width: 100%;
-  text-align: left;
-  margin-top: .3em;
-}
-
-/* la riga copre esattamente la larghezza interna del container */
 .separator{
   border: none;
   border-top: 1px solid var(--border);
-  width: min(1000px, calc(100vw - 32px)); /* 1000px su desktop, su mobile = viewport - padding container */
   margin: 0 auto;
-  box-sizing: border-box;
 }
-
-/* se usi anche queste varianti, uniformale */
-.works-separator,
-.works-separator-small{
-  border: none;
-  border-top: 1px solid var(--border);
-  width: min(1000px, calc(100vw - 32px));
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.works-details {
-  margin-right: 0.5rem; /* or whatever spacing you want */
-}
-
-html, body{ overflow-x: hidden; } /* opzionale */
-
-/* Image preview modal */
-.image-modal{
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
-  animation: fadeIn 0.3s ease;
-}
-
-.image-modal img{
-  /* Limit enlarged photos to the site width and the viewport */
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(90vw, 1000px);
-  max-height: 90vh;
-  box-shadow: 0 0 16px rgba(0,0,0,0.5);
-}
-
-.image-modal-close{
-  position: absolute;
-  top: 16px;
-  right: 24px;
-  font-size: 2rem;
-  color: var(--fg);
-  cursor: pointer;
-}
-
-@keyframes fadeIn{
-  from{ opacity: 0; }
-  to{ opacity: 1; }
-}
-
 
 .media-embeds{
   margin: 2rem auto 0;
@@ -896,9 +956,9 @@ html, body{ overflow-x: hidden; } /* opzionale */
   position: relative;
   padding-top: 56.25%;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   overflow: hidden;
-  background: var(--card-bg-start);
+  background: var(--bg);
 }
 
 .soundcloud-player iframe,
@@ -916,26 +976,4 @@ html, body{ overflow-x: hidden; } /* opzionale */
 
 .youtube-player + .soundcloud-player{
   margin-top: 1.25rem;
-}
-
-.form-status {
-  margin: 0 auto;
-  padding: 0;  
-  width: 50%;
-  font-size: 1rem;
-  font-weight: 300;
-  min-height: 1.2em; /* prevents layout shift */
-  transition: color 0.5s ease;
-  list-style: none;
-  background: var(--card-bg-start);
-  max-width: 580px;
-  text-align: center; /* centers the text inside */
-}
-
-.form-status.ok {
-  color: #DDDDDD;
-}
-
-.form-status.error {
-  color: #888888;
 }

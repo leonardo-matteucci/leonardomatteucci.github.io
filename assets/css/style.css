@@ -776,41 +776,40 @@ section{
   border-radius: 4px;
   line-height: 1.2;
 }
-/* Program list styling for concert projects (e.g., Reach.Touch.) */
+/* Concert programmes on Reach.Touch. and SUTURA */
+.reach-touch-program, .program-intermission{
+  font-size: var(--note-size);
+}
 .reach-touch-program{
   list-style: none;
-  padding: 12px 14px;
+  padding: 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  margin: 0.9em auto;
+  margin: .9rem auto;
   max-width: 480px;
   font-style: italic;
   text-align: right;
 }
-.reach-touch-program{
-  --reach-touch-separator-gap: 0.5em;
-}
-.reach-touch-program .program-entry{
-  margin: 0;
-  padding: 0 0 var(--reach-touch-separator-gap) 0;
-}
 .reach-touch-program .program-entry + .program-entry{
   border-top: 1px solid var(--border);
-  padding-top: var(--reach-touch-separator-gap);
+  margin-top: .75rem;
+  padding-top: .75rem;
 }
 .reach-touch-program .program-composer{
   display: block;
-  margin-bottom: 0.16em;
+  margin-bottom: .16em;
   font-style: normal;
-  font-weight: 400;
-  opacity: 0.82;
+  font-weight: 300;
+  opacity: .82;
+}
+.reach-touch-program .program-cycle,
+.reach-touch-program .program-instrumentation{
+  font-size: .85rem;
 }
 .reach-touch-program .program-cycle{
-  margin: -0.03em 0 0.16em 0;
-  opacity: 0.9;
-  font-weight: 300;
-  font-size: calc(1em - 2pt);
+  margin: 0 0 .16em;
+  opacity: .9;
   white-space: nowrap;
 }
 .reach-touch-program .program-works{
@@ -818,31 +817,26 @@ section{
   margin: 0;
   padding: 0;
 }
-.reach-touch-program .program-work{
-  margin: 0;
-  padding: 0 0 var(--reach-touch-separator-gap) 0;
-}
 .reach-touch-program .program-work + .program-work{
   border-top: 1px solid var(--border);
-  padding-top: var(--reach-touch-separator-gap);
+  margin-top: .5rem;
+  padding-top: .5rem;
 }
 .reach-touch-program .program-title{
   display: block;
   font-style: normal;
   font-weight: 400;
-  line-height: 1.18;
+  line-height: 1.4;
 }
 .reach-touch-program .program-cycle .program-title{
   display: inline;
 }
 .reach-touch-program .program-instrumentation{
   display: block;
-  margin-top: 0.18em;
+  margin-top: .18em;
   line-height: 1.45;
   text-wrap: balance;
-  opacity: 0.82;
-  font-weight: 300;
-  font-size: var(--note-size);
+  opacity: .82;
 }
 .program-list + p.italic{
   margin-top: 2.5rem;
@@ -850,9 +844,8 @@ section{
 .program-intermission{
   max-width: 480px;
   text-align: center;
-  margin: 0.56em auto;
-  padding: 0.34em 0;
-  font-weight: 300;
+  margin: .56rem auto;
+  padding: .34rem 0;
 }
 .works-premiere{
   text-align: center;

@@ -41,5 +41,5 @@ window.addEventListener('DOMContentLoaded', () => {
       closeMenu();
     }
   });
-  updateScrollLock();
+  if (menuToggle.checked) updateScrollLock();
 });

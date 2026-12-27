@@ -10,7 +10,9 @@ if (viewer?.showModal) {
   function showPortrait(index) {
     current = (index + portraits.length) % portraits.length;
     const portrait = portraits[current];
-    image.replaceChildren(portrait.querySelector('img').cloneNode());
+    const photo = portrait.querySelector('img');
+    image.replaceChildren(photo.cloneNode());
+    download.download = `Leonardo Matteucci - ${photo.alt}.jpg`;
     download.href = portrait.href;
   }
 

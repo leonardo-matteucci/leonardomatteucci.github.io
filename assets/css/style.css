@@ -1,11 +1,11 @@
 :root{
-  --bg: #000000;      /* pure black background */
-  --fg: #DDDDDD;      /* light grey for primary text */
-  --accent: #999999;  /* medium grey for accents and links */
-  --accent-hover: #AAAAAA; /* slightly lighter grey on hover */
-  --border: #1A1A1A;  /* dark border colour for subtle delineation */
-  --card-bg-start: #000000;
-  --card-bg-end: #000000;
+  --bg: #000000;
+  --fg: #DDDDDD;
+  --accent: #999999;
+  --accent-hover: #AAAAAA;
+  --border: #1A1A1A;
+  --card-radius: 12px;
+  --card-gap: 16px;
   --font-sans: 'Poppins', sans-serif;
 }
 
@@ -50,20 +50,19 @@ a:hover{
   text-decoration-thickness: 1px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
-main a:hover, main a:focus-visible{
+main a:hover, main a:focus-visible, footer a:is(:hover, :focus-visible){
   text-decoration-color: currentColor;
 }
 
 /* Layout container to constrain content width */
 .container{
-  max-width: 1000px;
+  max-width: 968px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 32px;
 }
 
 header{
   box-sizing: border-box;
-  /* Keep the header fixed at the top of the viewport on scroll */
   position: fixed;
   top: 0;
   left: 0;
@@ -71,7 +70,6 @@ header{
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   z-index: 1000;
-  /* Use flexbox to centre the navigation */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -79,7 +77,6 @@ header{
   letter-spacing: 0.02em;
 }
 
-/* Logo anchored to the left of the header */
 .logo{
   position: absolute;
   left: 16px;
@@ -91,7 +88,6 @@ header{
 #menu-toggle{ display:none; }
 
 nav{
-  /* Do not force the nav to occupy all available space; let it size to its contents */
   display: flex;
   justify-content: center;
   margin: 0 auto;
@@ -115,7 +111,6 @@ nav{
   color: var(--accent);
   border-color: var(--accent);
 }
-.nav-list .nav-logo{ display:none; }
 
 /* Skip link for accessibility */
 .skip-link{
@@ -137,53 +132,23 @@ nav{
 }
 
 /* Home */
-.home .hero{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  margin: 0;
-  border-bottom: 1px solid var(--border);
+.home-intro.latest-works{
+  margin-bottom: 0;
 }
-.hero-text{
-  padding: 3rem 0 3rem clamp(0px, 4vw, 64px);
-}
-.hero-text h1{
-  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
-  line-height: 1.1;
-  letter-spacing: -.025em;
-  margin: 0;
-}
-.hero-text p{
-  margin: 1.2rem 0 2.4rem;
-  color: var(--accent-hover);
-  letter-spacing: .12em;
-  font-size: 1.1rem;
-}
-.text-link{
-  font-size: .9rem;
-  color: var(--fg);
-}
-.hero-portrait{
-  display: block;
-  width: 90%;
-  max-width: 420px;
-  margin: 0 auto;
-}
-.hero-portrait img{
+.home-artwork{
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(black 60%, transparent 100%),
-              linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  mask-composite: intersect;
+  border-radius: var(--card-radius);
 }
 .home-works, .home-events{
-  margin: clamp(2.5rem, 5vw, 4rem) 16px;
+  margin-block: clamp(2rem, 4vw, 3rem);
 }
 .section-title{
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: .5rem;
   margin-bottom: 1.5rem;
 }
 .section-title h2{
@@ -191,97 +156,32 @@ nav{
 }
 .section-title a{
   color: var(--accent-hover);
+  font-size: .9rem;
 }
-.home-works .work-card{
-  position: relative;
-}
-.home-works h3 a::after{
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.home-works h3::after, .form-actions button::after{
-  content: "";
-  width: 1rem;
-  height: 1rem;
-  background: currentColor;
-  mask: url("/assets/graphics/forward.svg") center / contain no-repeat;
-}
-.home-works h3::after{
-  pointer-events: none;
-  position: absolute;
-  right: 24px;
-  top: 30px;
-  color: var(--accent);
-  transition: color .2s;
-}
-.home-works .work-card:is(:hover, :focus-within) h3::after{
-  color: var(--fg);
-}
-.home-works .work-card p{
-  margin-bottom: 0;
-}
+.section-title a:hover{ color: var(--fg); }
 @media (min-width: 741px) and (max-width: 920px){
   .home-works .works-grid{
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
   }
 }
 @media (max-width: 740px){
   .home-works .works-grid{
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .home-works, .home-events{
-    margin-inline: 4px;
-  }
-  .home-works h3::after{
-    top: 26px;
-    right: 20px;
   }
 }
 @media (max-width: 600px){
-  .home .hero{
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  .hero-portrait{
-    grid-row: 1;
-    width: min(80%, 280px);
-  }
-  .hero-text{
-    padding: 0 0 2rem;
-    margin-top: .25rem;
-    text-align: center;
-    position: relative;
-  }
-  .hero-text h1{
-    font-size: clamp(1.6rem, 7.2vw, 2.2rem);
-    letter-spacing: .01em;
-  }
-  .hero-text h1 br{ display: none; }
-  .hero-text p{
-    font-size: .95rem;
-    margin: .6rem 0 1.3rem;
-  }
+  .section-title{ margin-bottom: 1.125rem; }
   .section-title h2{ font-size: 1.25rem; }
   .section-title a{ font-size: .85rem; }
 }
 
-.latest-works{
-  padding: 16px;
-}
 .works-grid{
   display: grid;
-  gap: 32px;
+  gap: var(--card-gap);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  margin-bottom: 32px;
 }
 
-/* Let the text set the rhythm of the two About columns. */
-.about-container{
-  max-width: 1080px;
-}
+/* About */
 .about-grid{
   grid-template-columns: minmax(0, 1fr);
 }
@@ -305,9 +205,9 @@ nav{
 
 /* Cards */
 .work-card, .event-card{
-  background: var(--card-bg-start);
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   padding: 24px;
   transition: border-color 0.2s;
 }
@@ -317,7 +217,8 @@ nav{
 }
 .work-card h3, .event-card h3{
   margin-top: 0;
-  line-height: 1.45;
+  font-size: 1.13rem;
+  line-height: 1.5;
   text-wrap: balance;
 }
 .latest-works > .works-title{
@@ -350,12 +251,8 @@ nav{
   color: var(--fg);
 }
 
-/* Ensure year labels in work titles are separated from the title text */
 .work-card h3 .works-details{
-  margin-left: 0.4em;
-  font-weight: 300;
-  color: var(--accent);
-  font-size: 0.9em;
+  margin-right: .5rem;
 }
 
 .work-card hr{
@@ -380,7 +277,7 @@ nav{
 /* Concert listings */
 .event-list{
   display: grid;
-  gap: 16px;
+  gap: var(--card-gap);
 }
 .event-list .event-card{
   display: grid;
@@ -484,15 +381,12 @@ nav{
   .event-program :is(h2,h3):has(.tag){ margin-bottom: .6rem; }
 }
 
-/* Portraits/* Portraits retain the photographer’s full frame. */
-.photo-container{
-  max-width: 1280px;
-}
+/* Portraits retain the photographer’s full frame. */
 .portraits{
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 32px);
-  margin: clamp(2rem, 5vh, 4rem) auto;
+  gap: var(--card-gap);
+  margin: 0 auto;
 }
 .portraits a.work-card{
   padding: 0;
@@ -568,124 +462,13 @@ html:has(.portrait-viewer[open]){
   right: 1rem;
 }
 
-/* Contact */
-.work-card.contact-panel{
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  max-width: 800px;
-  margin: auto;
-  padding: clamp(2rem, 4vw, 3.5rem);
-}
-.contact-details{
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
-  padding-right: 1rem;
-  border-right: 1px solid var(--border);
-}
-.contact-details img{
-  opacity: .8;
-  margin-bottom: 2.25rem;
-}
-.contact-details h2{
-  text-align: left;
-  font-size: 1.35rem;
-  margin: 0;
-}
-.contact-details p{
-  margin: .25rem 0 1.6rem;
-  font-size: .95rem;
-  color: var(--accent);
-}
-.contact-details a{ overflow-wrap: anywhere; }
-.contact-form{
-  display: grid;
-  gap: 1.5rem;
-  min-width: 0;
-}
-.contact-form label{
-  color: var(--accent-hover);
-  font-size: .875rem;
-}
-.contact-form label:focus-within{ color: var(--fg); }
-.contact-form input, .contact-form textarea{
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: .5rem 0;
-  border: none;
-  border-bottom: 1px solid #383838;
-  border-radius: 0;
-  font: 300 1rem/1.6 var(--font-sans);
-  color: var(--fg);
-  background: var(--bg);
-  resize: vertical;
-  transition: border-color .2s;
-}
-.contact-form :is(input,textarea):focus{
-  outline: none;
-  border-color: var(--fg);
-}
-.form-actions{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-.form-actions button{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: .65rem 1rem;
-  border: 1px solid #555;
-  border-radius: 6px;
-  font: 300 .9rem/1.6 var(--font-sans);
-  white-space: nowrap;
-  color: var(--fg);
-  background: var(--bg);
-  cursor: pointer;
-  transition: color .2s, background .2s;
-}
-.form-actions button:hover{
-  color: var(--bg);
-  background: var(--fg);
-}
-.form-actions button:disabled{ opacity: .6; cursor: wait; }
-#form-status{
-  margin: 0;
-  font-size: .875rem;
-}
-@media (max-width: 760px){
-  .work-card.contact-panel{
-    grid-template-columns: minmax(0, 1fr);
-    padding: clamp(18px, 5vw, 32px);
-    max-width: 480px;
-  }
-  .contact-details{
-    align-items: center;
-    text-align: center;
-    padding: 0 0 1.75rem;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .contact-details img{ width: 80px; height: auto; margin-bottom: 1rem; }
-  .contact-details h2{ font-size: 1.15rem; }
-  .contact-details p{ margin-bottom: .75rem; }
-  .contact-details a{ font-size: clamp(.78rem, 3.6vw, .9rem); }
-  .form-actions{ flex-wrap: wrap; }
-  .form-actions button{ margin-left: auto; }
-}
-
 /* Social links */
 .social-links{
   list-style: none;
   display: flex;
   gap: 16px;
   justify-content: center;
-  margin-top: 16px;
+  margin: 16px 0 0;
   padding: 0;
 }
 .social-links li a{
@@ -697,7 +480,6 @@ html:has(.portrait-viewer[open]){
   color: var(--accent);
 }
 
-/* Social icon images: set consistent sizing and hover effects */
 .social-links img{
   width: 21px;
   height: 21px;
@@ -712,7 +494,6 @@ html:has(.portrait-viewer[open]){
 
 /* Logo styling */
 .logo img{
-  /* Constrain logo height so it fits neatly within the header */
   height: 48px;
   width: auto;
 }
@@ -721,23 +502,25 @@ html:has(.portrait-viewer[open]){
   margin-right: 1.5rem;
 }
 
-/* Footer styling restored from the original design */
+/* Shared contact and credits */
 footer{
   padding: 40px 16px;
   border-top: 1px solid var(--border);
   text-align: center;
   font-size: 0.9rem;
-  /* Allow footer to push to the bottom of the viewport when content is short */
   margin-top: auto;
+  overflow-wrap: anywhere;
+}
+footer p{
+  margin: .75rem 0 0;
+  font-size: .85rem;
+  color: var(--accent);
 }
 
 @media (max-width: 600px){
-  .latest-works{
-    padding: 0 4px;
-  }
+  .container{ padding-inline: 20px; }
   .works-grid{
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
   }
   .work-card, .event-card{
     padding: 20px;
@@ -748,14 +531,14 @@ footer{
 .menu-icon{
   display: none;
   cursor: pointer;
-  z-index: 1101;               /* sopra il nav overlay */
+  z-index: 1101;
 }
 .menu-icon span{
   display: block;
   background: var(--fg);
   border-radius: 2px;
   transition: transform 0.3s ease, opacity 0.2s ease;
-  transform-origin: center;    /* rotazione centrata = meno sporgenze */
+  transform-origin: center;
 }
 
 @media (max-width: 768px){
@@ -779,17 +562,17 @@ footer{
 
   /* Icona hamburger nel flusso, box 44×44 */
   label.menu-icon{
-    position: relative;          /* box di riferimento per le barre */
+    position: relative;
     right: auto;
-    margin-left: auto;           /* spinge a destra nel flex */
+    margin-left: auto;
     margin-right: 0;
     width: 44px;
     height: 44px;
     display: inline-block;
     color: var(--fg);
     -webkit-tap-highlight-color: transparent;
-    overflow: visible;           /* no clipping */
-    padding: 0;                  /* niente padding che sposta il centro */
+    overflow: visible;
+    padding: 0;
 
     z-index: 1101;
     line-height: 0;}
@@ -797,7 +580,7 @@ footer{
   #menu-toggle:focus-visible + label.menu-icon{
     outline: 2px solid currentColor;
     outline-offset: 4px;
-    border-radius: 10px;
+    border-radius: var(--card-radius);
   }
 
   /* Barre assolute, centrate nel box */
@@ -805,8 +588,8 @@ footer{
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 26px;                     /* refined length for balance */
-    height: 1.2px;                     /* thin, crisp */
+    width: 26px;
+    height: 1.2px;
     background: currentColor;
     border-radius: 999px;
     transform-origin: 50% 50%;
@@ -832,7 +615,6 @@ footer{
     transform: translate(-50%, -50%) rotate(-45deg);
   }
 
-  /* Subtle polish on hover/active (doesn't change header height) */
   label.menu-icon:hover span{ opacity: .9; }
   @media (prefers-reduced-motion: reduce){
     label.menu-icon span{ transition: none; }
@@ -855,7 +637,7 @@ footer{
     transform: translateY(-100%);
     visibility: hidden;
     transition: transform 0.3s ease-in-out, visibility 0s 0.3s;
-    z-index: 1000;                /* sotto l’icona (che sta sopra) */
+    z-index: 1000;
     pointer-events: none;
   }
   #menu-toggle:checked + label.menu-icon + nav{
@@ -885,27 +667,13 @@ footer{
     text-align: center;
   }
 
-  header nav ul.nav-list .nav-logo{
-    display: flex;
-    justify-content: center;
-    margin-top: 0;
-    margin-bottom: 0px;
-  }
-  header nav ul.nav-list .nav-logo a{
-    padding: 0;
-    border: none;
-  }
-  header nav ul.nav-list .nav-logo img{
-    width: 80px;
-    height: auto;
-  }
-
-  /* Logo nel flusso normale */
+  /* Keep the same mark visible when the mobile menu opens. */
   .logo{
-    position: static;
+    position: relative;
+    left: auto;
+    z-index: 1101;
     margin: 0;
   }
-
 }
 
 /* Utility classes */
@@ -918,8 +686,7 @@ footer{
 .align-right{
   text-align: right;
 }
-/* Uniform title styling across all pages.  Ensure titles sit at the same height
-   by resetting the top margin and providing a consistent bottom margin. */
+
 .works-title{
   text-wrap: balance;
   font-size: 1.5rem;
@@ -930,28 +697,21 @@ footer{
 }
 .works-details{
   color: var(--accent);
-  margin-left: 0.4em;
   font-weight: 300;
   font-size: 0.9em;
 }
 .duration{
-  margin: 0 auto 1.5em;
-  font-size: 1.05em;
+  margin: 0 auto 2rem;
+  padding: .4rem 0;
+  font-size: 1rem;
 }
 
-/* Global spacing for sections: add breathing room above and below each section */
 section{
-  /* Reduce vertical spacing between sections for a tighter, more cohesive layout */
-  margin-top: 48px;
-  margin-bottom: 48px;
+  margin-block: 48px;
 }
-
-/* Uniform heading spacing for sections */
-section > h1, section > h2{
-  text-align: center;
-  margin-top: 0;
-  margin-bottom: 1rem;
-  font-weight: 300;
+@media (min-width: 601px){
+  .container > section:first-child{ padding-top: 16px; }
+  .container > section:last-child{ padding-bottom: 16px; }
 }
 
 /* Work pages */
@@ -959,30 +719,22 @@ section > h1, section > h2{
   max-width: 760px;
   margin-inline: auto;
 }
-.work-detail .separator{
-  width: 100%;
-}
 .works-title .works-details, h3 .works-details{
   display: inline-block;
   white-space: nowrap;
-  margin-right: 0;
+  margin-left: .4em;
 }
 .work-meta{
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: clamp(2.5rem, 5vw, 3rem);
   color: var(--accent);
   margin: 0;
 }
 .work-meta a{
   font-size: 0.9rem;
   padding: .4rem 0;
-}
-.work-meta span{
-  line-height: 1;
-  padding-right: 1rem;
-  border-right: 1px solid #444;
 }
 .materials{
   margin: 3rem auto 0;
@@ -1007,7 +759,7 @@ section > h1, section > h2{
   list-style: none;
   padding: 12px 24px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   margin: 2em auto;
   max-width: 580px;
 }
@@ -1066,9 +818,9 @@ section > h1, section > h2{
 .reach-touch-program{
   list-style: none;
   padding: 12px 14px;
-  background: var(--card-bg-start);
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--card-radius);
   margin: 0.9em auto;
   max-width: 480px;
   font-style: italic;
@@ -1159,29 +911,26 @@ section > h1, section > h2{
 .brochure-gallery{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: clamp(16px, 4vw, 32px);
+  gap: var(--card-gap);
   margin: 2.5rem auto 0;
   max-width: min(1000px, 100%);
 }
 .brochure-gallery figure{
   margin: 0;
   padding: clamp(12px, 2vw, 20px);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--card-radius);
   border: 1px solid var(--border);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.18);
 }
 .brochure-gallery img{
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  border-radius: 6px;
 }
 .brochure-gallery + .separator{
   margin-top: clamp(20px, 4vw, 36px);
 }
 
-/* Ensure the main content stretches to fill available space for a sticky footer */
 main{
   flex: 1;
   padding-top: 59px;
@@ -1190,31 +939,11 @@ main{
   main{ padding-top: 73px; }
 }
 
-
-/* la riga copre esattamente la larghezza interna del container */
 .separator{
   border: none;
   border-top: 1px solid var(--border);
-  width: min(1000px, calc(100vw - 32px)); /* 1000px su desktop, su mobile = viewport - padding container */
   margin: 0 auto;
-  box-sizing: border-box;
 }
-
-/* se usi anche queste varianti, uniformale */
-.works-separator,
-.works-separator-small{
-  border: none;
-  border-top: 1px solid var(--border);
-  width: min(1000px, calc(100vw - 32px));
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.works-details {
-  margin-right: 0.5rem;
-}
-
-html, body{ overflow-x: hidden; } /* opzionale */
 
 .media-embeds{
   margin: 2rem auto 0;
@@ -1227,9 +956,9 @@ html, body{ overflow-x: hidden; } /* opzionale */
   position: relative;
   padding-top: 56.25%;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   overflow: hidden;
-  background: var(--card-bg-start);
+  background: var(--bg);
 }
 
 .soundcloud-player iframe,

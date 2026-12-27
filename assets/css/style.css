@@ -6,6 +6,8 @@
   --border: #1A1A1A;
   --card-radius: 12px;
   --card-gap: 16px;
+  --note-size: .9rem;
+  --note-width: 40rem;
   --font-sans: 'Poppins', sans-serif;
 }
 
@@ -43,7 +45,7 @@ a:hover{
   outline-offset: 4px;
 }
 .about-grid p a:not(.tag), .materials a, .work-meta a, .page-note a, .viewer-controls a,
-.work-card > a, .text-link, .event-place a{
+.work-card > a, .text-link, .event-place a, .program-title a{
   text-decoration: underline;
   text-decoration-color: #505050;
   text-underline-offset: 0.3em;
@@ -54,8 +56,8 @@ main a:hover, main a:focus-visible, footer a:is(:hover, :focus-visible){
   text-decoration-color: currentColor;
 }
 
-/* Layout container to constrain content width */
-.container{
+/* Navigation and content share the same margins. */
+header nav, .container{
   max-width: 968px;
   margin: 0 auto;
   padding: 0 32px;
@@ -75,13 +77,14 @@ header{
 }
 .logo{
   position: absolute;
-  left: 16px;
+  left: 0;
   top: 50%;
   transform: translateY(-50%);
   width: 48px;
   height: auto;
 }
 .nav-list{
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 16px 0;
@@ -102,15 +105,10 @@ header{
 
 /* On phones the monogram takes the place of the Home label. */
 @media (max-width: 43em){
-  header{
-    padding-inline: min(5vw, 20px);
-    letter-spacing: .01em;
-  }
   .nav-list{
-    max-width: 34rem;
-    margin-inline: auto;
-    padding: 6px 0;
-    font-size: clamp(.76rem, 3.65vw, .95rem);
+    padding: 0;
+    font-size: clamp(.75rem, 3.35vw, .92rem);
+    letter-spacing: .015em;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0 10px;
@@ -118,7 +116,7 @@ header{
   .logo{
     position: static;
     transform: none;
-    width: clamp(29px, 8.5vw, 36px);
+    width: clamp(26px, 7vw, 32px);
   }
   .logo + span{ display: none; }
   .nav-list a{
@@ -126,21 +124,28 @@ header{
     align-items: center;
     justify-content: center;
     position: relative;
-    min-height: 44px;
+    min-height: 60px;
     padding: 0 5px;
     margin-inline: -5px;
     border: 0;
+    color: #b8b8b8;
   }
-  .nav-list a::after{
+  .nav-list li:first-child a{
+    padding-inline: 10px;
+    margin-inline: -10px -5px;
+  }
+  .nav-list a:not(.active) .logo{ opacity: .8; }
+  .nav-list a:is(:hover, :focus-visible, .active){ color: white; }
+  .nav-list li:not(:first-child) a::after{
     content: "";
     position: absolute;
-    inset: auto 5px 5px;
+    inset: auto 5px -1px;
     height: 1px;
-    background: currentColor;
+    background: var(--accent-hover);
     opacity: 0;
     transition: opacity .2s;
   }
-  .nav-list a:is(:hover, :focus-visible, .active)::after{
+  .nav-list li:not(:first-child) a:is(:focus-visible, .active)::after{
     opacity: 1;
   }
 }
@@ -148,6 +153,8 @@ header{
 /* Keep the links balanced on extra narrow screens and at large text sizes. */
 @media (max-width: 19.99em){
   html{ scroll-padding-top: 7rem; }
+  .nav-list li:first-child{ justify-self: start; }
+  .nav-list a{ min-height: 46px; }
   .nav-list{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -261,10 +268,11 @@ header{
 .work-card:focus-within, .event-card:focus-within{
   border-color: #383838;
 }
-.work-card h3, .event-card h3{
+.work-card :is(h2,h3), .event-card h3{
   margin-top: 0;
   font-size: 1.13rem;
   line-height: 1.5;
+  margin-bottom: 1em;
   text-wrap: balance;
 }
 .latest-works > .works-title{
@@ -285,7 +293,7 @@ header{
   flex-direction: column;
   align-items: flex-start;
 }
-.work-card > h3 + p{
+.work-card > :is(h2,h3) + p{
   margin-top: 0;
 }
 .work-card > a{
@@ -297,7 +305,7 @@ header{
   color: var(--fg);
 }
 
-.work-card h3 .works-details{
+.work-card :is(h2,h3) .works-details{
   margin-right: .5rem;
 }
 
@@ -316,8 +324,17 @@ header{
   color: var(--accent);
   background: #101010;
 }
-.work-card.upcoming p{
-  margin-bottom: 0;
+.work-card.upcoming small{
+  margin-top: auto;
+  font-size: .875rem;
+}
+.works-grid:not(.about-grid) .work-card > p:has(.tag){
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.works-grid:not(.about-grid) .work-card .tag{
+  margin: 0;
 }
 
 /* Concert listings */
@@ -554,7 +571,7 @@ footer p{
 }
 
 @media (max-width: 600px){
-  .container{ padding-inline: 20px; }
+  header nav, .container{ padding-inline: min(5vw, 20px); }
   .works-grid{
     grid-template-columns: minmax(0, 1fr);
   }
@@ -602,11 +619,11 @@ section{
 }
 
 /* Work pages */
-.work-detail, section > p.italic:not(.works-details){
+.work-detail{
   max-width: 760px;
   margin-inline: auto;
 }
-.works-title .works-details, h3 .works-details{
+.works-title .works-details, .work-card .works-details{
   display: inline-block;
   white-space: nowrap;
   margin-left: .4em;
@@ -615,7 +632,8 @@ section{
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(2.5rem, 5vw, 3rem);
+  gap: .5rem clamp(2.5rem, 5vw, 3rem);
+  flex-wrap: wrap;
   color: var(--accent);
   margin: 0;
 }
@@ -633,52 +651,87 @@ section{
 
 .work-detail > .italic:not(.works-details), .work-detail ol,
 .program-list ~ p.italic:not(.works-details){
+  box-sizing: border-box;
+  max-width: var(--note-width);
+  margin-inline: auto;
+  font-size: var(--note-size);
   line-height: 1.8;
   text-wrap: pretty;
 }
+.work-detail .separator{
+  max-width: var(--note-width);
+  margin-block: 2rem;
+}
+.work-detail ol{
+  padding-inline-start: 1.5rem;
+}
+.work-detail ol li::marker{ color: var(--accent); }
 .work-detail ol li + li{
   margin-top: 1em;
 }
-.work-detail > .youtube-player, .work-detail > .soundcloud-player{
-  margin-top: 2rem;
+.recording, .work-detail > .soundcloud-player{
+  margin: 2rem 0 0;
 }
+.recording figcaption{
+  font-size: .85rem;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--accent-hover);
+  margin-top: .75rem;
+}
+
+/* Instruments and equipment */
 .instrumentation-list{
   list-style: none;
-  padding: 12px 24px;
+  box-sizing: border-box;
+  max-width: var(--note-width);
+  margin: 2rem auto;
+  padding: .5rem 1.5rem;
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  margin: 2em auto;
-  max-width: 580px;
 }
 .instrumentation-list > li{
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.7em 0;
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  gap: .5rem 1rem;
+  align-items: center;
+  padding: .9rem 0;
+  font-size: .95rem;
 }
 .instrumentation-list > li + li{
   border-top: 1px solid var(--border);
 }
-.instrumentation-list > li > ul{
-  margin: 0;
-  max-width: 55%;
-  text-align: right;
-  font-style: italic;
+.instrumentation-list small{
+  display: block;
+  font-size: .85rem;
   color: var(--accent-hover);
 }
+.gear-list{
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+}
+.gear-list .tag{
+  margin: 0;
+  line-height: 1.5;
+  color: var(--fg);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.gear-list sup{ line-height: 0; }
 @media (max-width: 600px){
-  .instrumentation-list{
-    padding: 8px 18px;
-  }
+  .instrumentation-list{ padding-inline: 18px; }
   .instrumentation-list > li{
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: .8rem;
   }
-  .instrumentation-list > li > ul{
-    max-width: none;
-    text-align: left;
-    margin-top: .3em;
-  }
+  .gear-list{ justify-content: flex-start; }
 }
 
 /* Tag styling for instrumentation on overview pages (works & home) */
@@ -692,15 +745,6 @@ section{
   border-radius: 4px;
   line-height: 1.2;
 }
-.gear-list, .gear-list-tight{
-  list-style: none;
-  padding: 0;
-  font-size: 0.85rem;
-}
-.gear-list li, .gear-list-tight li{
-  margin: 0.25em 0;
-}
-
 /* Program list styling for concert projects (e.g., Reach.Touch.) */
 .reach-touch-program{
   list-style: none;
@@ -767,7 +811,7 @@ section{
   text-wrap: balance;
   opacity: 0.82;
   font-weight: 300;
-  font-size: calc(1em - 1pt);
+  font-size: var(--note-size);
 }
 .program-list + p.italic{
   margin-top: 2.5rem;
@@ -783,7 +827,7 @@ section{
   text-align: center;
   text-wrap: balance;
   color: var(--accent-hover);
-  font-size: 0.9rem;
+  font-size: var(--note-size);
   margin: 2rem 0;
 }
 .gray{
@@ -797,7 +841,7 @@ section{
 }
 .brochure-gallery{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: var(--card-gap);
   margin: 2.5rem auto 0;
   max-width: min(1000px, 100%);
@@ -807,6 +851,10 @@ section{
   padding: clamp(12px, 2vw, 20px);
   border-radius: var(--card-radius);
   border: 1px solid var(--border);
+}
+.brochure-gallery a{
+  display: block;
+  cursor: zoom-in;
 }
 .brochure-gallery img{
   display: block;

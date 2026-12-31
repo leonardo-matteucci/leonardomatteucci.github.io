@@ -55,7 +55,7 @@ main a:hover, main a:focus-visible, footer a:is(:hover, :focus-visible){
   text-decoration-color: currentColor;
 }
 
-/* Navigation and content share the same margins. */
+/* Keep the navigation links centred over the content. */
 header nav, .container{
   max-width: 968px;
   margin: 0 auto;
@@ -74,16 +74,16 @@ header{
   z-index: 1000;
   letter-spacing: .02em;
 }
+/* Position the desktop mark against the full-width sticky header. */
 .logo{
   position: absolute;
-  left: 0;
+  left: clamp(20px, 2.25vw, 40px);
   top: 50%;
   transform: translateY(-50%);
   width: 44px;
   height: auto;
 }
 .nav-list{
-  position: relative;
   list-style: none;
   margin: 0;
   padding: 16px 0;
